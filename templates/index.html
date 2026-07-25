@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Viewer</title>
+</head>
+<body>
+    <h1>GitHub Profile Viewer</h1>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Enter username">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if user %}
+        <h2>{{ user.login }}</h2>
+        <p>Followers: {{ user.followers }}</p>
+        <p>Repos: {{ user.public_repos }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+</body>
+</html>
